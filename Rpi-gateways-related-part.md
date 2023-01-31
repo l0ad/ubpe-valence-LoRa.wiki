@@ -6,5 +6,5 @@
 - Application Server
   - [Creating and configuring an organization](https://github.com/l0ad/ubpe-valence-LoRa/wiki/[ChirpStack]-Creating-and-configuring-an-organization)
   - [Creating an application](https://github.com/l0ad/ubpe-valence-LoRa/wiki/[ChirpStack]-Creating-and-configuring-an-application)
-  - *TBC* [Registering a device to an application](https://github.com/l0ad/ubpe-valence-LoRa/wiki/[ChirpStack]-Registering-a-device-to-an-application)
-  - *TBC* [Configuring a device to use ABP authentication]([ChirpStack]-Configuring-ABP-authentication)
+  - *TBC* [Registering a device to an application]
+  - *TBC* [Configuring a device to use ABP authentication]
