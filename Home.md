@@ -1,6 +1,6 @@
-Here is described **UPBE2021@Valence**, a project consisting in tracking an _High Altitude Object_ (HAO), carried by an Helium inflated balloon.
+This wiki aims to document UPBE@Valence HALO, a project consisting in tracking an High Altitude Object (HAO), carried by an Helium inflated balloon, using LoRa (LoRaWAN) for communication.
 
-This project is part of Planete-Sciences _Un Ballon Pour l'Ecole initiative_, that aims at promoting science among young people.
+This project is part of Planete-Sciences Un Ballon Pour l'Ecole initiative, that aims at promoting science among young people.
 
 ## Table of contents (temporary)
 
