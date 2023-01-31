@@ -21,6 +21,6 @@ Gateways that are used in this project are either:
 - Custom gateways built from RPi and iMST shields, running Chirpstack OS
 
 More details available on dedicated pages: 
-- [Setting up RPi/iMST shields gateways](https://github.com/l0ad/ubpe-valence-LoRa/wiki/Setting-up-RPi-iMST-shields-gateways)
-- Configuring and using TTN to manage gateways and applications
+- [Setting up RPi/iMST shields gateways](Rpi-gateways-related part)
+- [Configuring and using TTN to manage gateways and applications](TTN-related part)
 - Visualizing data using TagoIO dashboards
