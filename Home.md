@@ -4,18 +4,23 @@ This project is part of Planete-Sciences Un Ballon Pour l'Ecole initiative, that
 
 ## Table of contents (temporary)
 
-- Chirpstack related
-  - GatewayOS
-    - [Installing GatewayOS Full on RPI3/IMST-ic880a and performing basic configuration](https://github.com/l0ad/ubpe-valence-LoRa/wiki/Installing-on-RPI3-IMST-ic880a-and-performing-basic-configuration)
-    - [Forwarding LoRa frames using UDP (to TTN,...)](https://github.com/l0ad/ubpe-valence-LoRa/wiki/Forwarding-LoRa-frames-using-UDP-(to-TTN,-...))
-  - Application Server
-    - [Creating and configuring an organization](https://github.com/l0ad/ubpe-valence-LoRa/wiki/Creating-and-configuring-an-organization)
-    - *TBC* [Creating an application](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/application/Creating-an-application)
-    - *TBC* [Registering a device to an application](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/application/Registering-a-device-to-an-application)
-    - *TBC* [Configuring a device to use ABP authentication](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/device/Configuring-ABP-authentication)
-- TTN (v3) related
-  - [Creating an account and accessing TTN console](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/Creating-an-account-and-accessing-TTN-console)
-  - [Creating and configuring an organization](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/organization/Creating-and-configuring-an-organization)
-  - [Creating an application](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn/application/Creating-an-application)
-  - [Registering a gateway](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/gateway/Registering-a-gateway)
-  - [Registering and configuring a device to an application (ABP)](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/application/Registering-and-configuring-a-device-to-an-application)
+### Flying part: HAO hardware design and embedded software
+
+(To be completed)
+
+The flying part is built around an ESP32-LoRa-Oled module, with various sensors and modules. 
+Messages are periodically reported to TTN. 
+
+
+### Ground Tracking part
+
+The ground is made of a set of LoRa gateways (fixed or mobile) connected to TTN.
+
+Gateways that are used in this project are either: 
+- Kerlink iStation running Kerlink operating system
+- Custom gateways built from RPi and iMST shields, running Chirpstack OS
+
+More details available on dedicated pages: 
+- Setting up RPi/iMST shields gateways
+- Configuring and using TTN to manage gateways and applications
+- Visualizing data using TagoIO dashboards
