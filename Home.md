@@ -1,13 +1,21 @@
-This wiki aims to document UPBE@Valence HALO, a project consisting in tracking an High Altitude Object (HAO), carried by an Helium inflated balloon, using LoRa (LoRaWAN) for communication.
+Here is described **UPBE2021@Valence**, a project consisting in tracking an _High Altitude Object_ (HAO), carried by an Helium inflated balloon.
 
-This project is part of **Planete-Sciences** _Un Ballon Pour l'Ecole_ initiative, that aims at promoting science among young people.
+This project is part of Planete-Sciences _Un Ballon Pour l'Ecole initiative_, that aims at promoting science among young people.
 
-# Table of contents
+## Table of contents (temporary)
 
-## Flying part: HAO hardware design and embedded software
-
-_To be completed_
-
-## Ground Tracking part
-
-_To be completed_
+- Chirpstack related
+  - GatewayOS
+    - [Installing GatewayOS Full on RPI3/IMST-ic880a and performing basic configuration](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/gateway-os/Installing-on-RPI3-IMST-ic880a-and-performing-basic-configuration)
+    - [Forwarding LoRa frames using UDP (to TTN,...)](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/gateway-os/Forwarding-LoRa-frames-using-UDP-(to-TTN,-...))
+  - Application Server
+    - [Creating and configuring an organization](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/organization/Creating-and-configuring-an-organization)
+    - *TBC* [Creating an application](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/application/Creating-an-application)
+    - *TBC* [Registering a device to an application](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/application/Registering-a-device-to-an-application)
+    - *TBC* [Configuring a device to use ABP authentication](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/chirpstack/device/Configuring-ABP-authentication)
+- TTN (v3) related
+  - [Creating an account and accessing TTN console](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/Creating-an-account-and-accessing-TTN-console)
+  - [Creating and configuring an organization](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/organization/Creating-and-configuring-an-organization)
+  - [Creating an application](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn/application/Creating-an-application)
+  - [Registering a gateway](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/gateway/Registering-a-gateway)
+  - [Registering and configuring a device to an application (ABP)](https://gitlab.iut-valence.fr/jeans/ubpe2021/-/wikis/ttn-v3/application/Registering-and-configuring-a-device-to-an-application)
