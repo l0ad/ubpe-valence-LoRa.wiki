@@ -61,6 +61,8 @@ raspberrypi3:~$
 
 ### Solve hardware address issues 
 
+⚠️ The following issue no longer seem to occur on recent Chirpstack GatewayOS images
+
 RPI3 does not have MAC chip, the hardware address is generated at boot time using an OUI (`B8:27:EB`) and CPU serial number (unique hardware information)
 
 Chirpstack GatewayOs image seems to use UBoot bootloader and this one does not configure hardware address properly (using VPU revision number instead of CPU serial number), leading to have always the same address for all equivalent RPI3 (`B8:27:EB:51:09:50`). 
