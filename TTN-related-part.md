@@ -1,6 +1,4 @@
-(To be completed)
-
-TTN (v3) related
+This section describes how to set up a TTN organization, register gateways and setting up applications.
 
 - [Creating an account and accessing TTN console](https://github.com/l0ad/ubpe-valence-LoRa/wiki/[TTN-v3]-Creating-an-account-and-accessing-console)
 - [Creating and configuring an organization](https://github.com/l0ad/ubpe-valence-LoRa/wiki/[TTN-v3]-Creating-and-configuring-an-organization)
