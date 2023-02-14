@@ -19,7 +19,9 @@ This step is pretty straightforward because it consists mainly in burning the re
 ### Image download
 
 - <https://www.chirpstack.io/gateway-os/install/raspberrypi/>
-- `chirpstack-gateway-os-full-raspberrypi3-20230131191537.rootfs.wic`
+- `chirpstack-gateway-os-full-raspberrypi3-20220803100906.rootfs.wic`
+
+> ⚠️ At the time this document is written, Chirpstack has moved to V4. Unfortunately, it seems to have a regression leading to `concentratord` not starting properly due to configuration issues, under the same conditions
 
 ### Image burn on SD
 
@@ -227,10 +229,10 @@ The above 4 lines show that *Redis* (port 6379), *Postgresql* (port 5432), *MQTT
 *NMAP*, run from a machine on the same LAN (e.g. the one used to connect to wateway through SSH), can detect running services:
 
 ```
-MacBook-Air-749:~ sebastienjean$ nmap -sV -Pn 192.168.1.35
+MacBook-Air-749:~ sebastienjean$ nmap -sV -Pn 192.168.1.161
 Host discovery disabled (-Pn). All addresses will be marked 'up' and scan times will be slower.
 Starting Nmap 7.91 ( https://nmap.org ) at 2021-05-23 13:39 CEST
-Nmap scan report for raspberrypi3 (192.168.1.35)
+Nmap scan report for raspberrypi3 (192.168.1.161)
 Host is up (1.2s latency).
 Not shown: 995 closed ports
 PORT     STATE SERVICE      VERSION
