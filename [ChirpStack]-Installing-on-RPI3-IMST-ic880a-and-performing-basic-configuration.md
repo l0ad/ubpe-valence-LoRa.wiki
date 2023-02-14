@@ -109,15 +109,15 @@ raspberrypi3:/etc$ sudo nano /etc/network/interfaces
 # Wired or wireless interfaces
 auto eth0
 iface eth0 inet dhcp
-hwaddress ether B8:27:EB:98:6F:5E
+hwaddress ether B8:27:EB:D2:5D:B4
 iface eth1 inet dhcp
 ```
 
 - reboot (using `sudo reboot`) and check again with `ifconfig`
 
 ```raspberrypi3:/etc$ ifconfig
-eth0      Link encap:Ethernet  HWaddr B8:27:EB:98:6F:5E  
-          inet addr:192.168.1.35  Bcast:192.168.1.255  Mask:255.255.255.0
+eth0      Link encap:Ethernet  HWaddr B8:27:EB:D2:5D:B4
+          inet addr:192.168.1.161  Bcast:192.168.1.255  Mask:255.255.255.0
           inet6 addr: fe80::ba27:ebff:fed2:5db4/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:5623 errors:0 dropped:1041 overruns:0 frame:0
