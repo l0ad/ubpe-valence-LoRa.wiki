@@ -4,15 +4,13 @@ The following, based on [ChirpStack documentation](https://www.chirpstack.io), d
 
 ## Hardware used
 
-- RPi 3 model B rev 1.2  (`cat /proc/device-tree/model` to check)
-	- FW 5.4.72-v7 #1 (`uname - a` to check)
+- RPi 3 model B rev 1.2  (`cat /proc/device-tree/model` to check)	
 
 - iC880a gateway + unidentified backplane
-	- gateway id: `B827EBFFFE986F5E`
 	
-- HDMI display, keyboard, mouse
 - wired connection, automatic IP via DHCP
-	- MAC address: `B8:27:EB:98:6F:5E`
+
+- HDMI display, keyboard, mouse (useless if configuration is done via `ssh`)
 
 ## Chirpstack Gateway OS full installation
 
@@ -21,7 +19,7 @@ This step is pretty straightforward because it consists mainly in burning the re
 ### Image download
 
 - <https://www.chirpstack.io/gateway-os/install/raspberrypi/>
-- `chirpstack-gateway-os-full-raspberrypi3-20210510105535.rootfs.wic.gz`
+- `chirpstack-gateway-os-full-raspberrypi3-20230131191537.rootfs.wic`
 
 ### Image burn on SD
 
@@ -35,12 +33,12 @@ The best way to open a terminal for configuration is then SSH.*
 
 ### SSH login
 
-- `ssh admin@xxxx` where *xxxx* is RPi IP address (here `192.168.1.35`)
+- `ssh admin@xxxx` where *xxxx* is RPi IP address (here `192.168.1.161`)
   - password is `admin` 
 
 ```
-MacBook-Air-749:~ sebastienjean$ ssh admin@192.168.1.35
-admin@192.168.1.35's password: 
+MacBook-Air-749:~ sebastienjean$ ssh admin@192.168.1.161
+admin@192.168.1.161's password: 
    ________    _           _____ __             __     _     
   / ____/ /_  (_)________ / ___// /_____ ______/ /__  (_)___ 
  / /   / __ \/ / ___/ __ \\__ \/ __/ __ `/ ___/ //_/ / / __ \
@@ -61,9 +59,9 @@ raspberrypi3:~$
 
 ### Solve hardware address issues 
 
-⚠️ The following issue no longer seem to occur on recent Chirpstack GatewayOS images
+⚠️ The following issue no longer seem to occur on recent Chirpstack GatewayOS images.
 
-RPI3 does not have MAC chip, the hardware address is generated at boot time using an OUI (`B8:27:EB`) and CPU serial number (unique hardware information)
+RPI3 does not have MAC chip, the hardware address is often generated at boot time using an OUI (`B8:27:EB`) and CPU serial number (unique hardware information)
 
 Chirpstack GatewayOs image seems to use UBoot bootloader and this one does not configure hardware address properly (using VPU revision number instead of CPU serial number), leading to have always the same address for all equivalent RPI3 (`B8:27:EB:51:09:50`). 
 
@@ -72,7 +70,7 @@ To check if issue occurs (here, for `eth0`), just type `ifconfig` in a terminal:
 ```
 raspberrypi3:/etc$ ifconfig
 eth0      Link encap:Ethernet  HWaddr B8:27:EB:51:09:50  
-          inet addr:192.168.1.35  Bcast:192.168.1.255  Mask:255.255.255.0
+          inet addr:192.168.1.161  Bcast:192.168.1.255  Mask:255.255.255.0
           inet6 addr: fe80::ba27:ebff:fed2:5db4/64 Scope:Link
           UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
           RX packets:5623 errors:0 dropped:1041 overruns:0 frame:0
