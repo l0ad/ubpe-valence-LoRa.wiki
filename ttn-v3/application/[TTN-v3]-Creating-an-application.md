@@ -4,7 +4,7 @@ The following describes how to setup an application on TTN (*The Things Network*
 
 It is assumed to have a valid TTN account, and to be able to log on TTN console through the web interface.
 
-Refer to [this other page](./Creating-an-account-and-accessing-TTN-console) for details.
+Refer to [this other page](https://github.com/l0ad/ubpe-valence-LoRa/wiki/%5BTTN-v3%5D-Creating-an-account-and-accessing-console) for details.
 
 ## Adding an application
 
