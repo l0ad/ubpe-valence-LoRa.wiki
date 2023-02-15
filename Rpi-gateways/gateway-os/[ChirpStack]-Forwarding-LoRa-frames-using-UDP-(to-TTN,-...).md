@@ -71,7 +71,7 @@ Then, locate the `[[udp_bridge.servers]]` section and set the server address:
 
 *N.B. no need to add a local server, since `concentratord` is also running and forwards to local MQTT.*
 
-Restart `chirspstack-udp-bridge` in order for changes to be applied.
+Restart `chirpstack-udp-bridge` in order for changes to be applied.
 
 ## Configuring multiple network servers
 
