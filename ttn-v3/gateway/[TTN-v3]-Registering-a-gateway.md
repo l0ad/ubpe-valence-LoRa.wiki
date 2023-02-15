@@ -22,4 +22,4 @@ Then, fill fields with relevant information:
 
 Finally, select `Register gateway` (bottom-left corner), done!
 
-![ttn-v3-gateway-add-done](uploads/3f3b7acb78a58c74b260032fd6b659c2/ttn-v3-gateway-add-done.png)
+![TTN-registerGW-04](https://user-images.githubusercontent.com/2324876/219040179-3dfa5d76-e45d-47d3-ba8a-a4e190596797.jpg)
