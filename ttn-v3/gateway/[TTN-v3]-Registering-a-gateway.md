@@ -12,10 +12,14 @@ From TTN console home, navigate to `Gateways` (top banner):
 
 ![TTN-registerGW-01](https://user-images.githubusercontent.com/2324876/219038361-689128b0-cca0-4c08-bc27-228426606eaf.jpg)
 
-Then, select `Register gateway` (top-right corner), and fill fields with relavant information:
+Then, select `Register gateway` (top-right corner), fill _EUI_ and select `Confirm`:
 
-![ttn-v3-gateway-add](uploads/27ec5ce00158aeef23bbc062df94a65b/ttn-v3-gateway-add.png)
+![TTN-registerGW-02](https://user-images.githubusercontent.com/2324876/219039249-72954028-87cf-45a9-a073-6a6cdac4b879.jpg)
 
-Finally, select `Create gateway` (bottom-left corner), done!
+Then, fill fields with relevant information:
+
+![TTN-registerGW-03](https://user-images.githubusercontent.com/2324876/219039884-e04acd90-2243-4215-b0a2-e4046c13c529.jpg)
+
+Finally, select `Register gateway` (bottom-left corner), done!
 
 ![ttn-v3-gateway-add-done](uploads/3f3b7acb78a58c74b260032fd6b659c2/ttn-v3-gateway-add-done.png)
