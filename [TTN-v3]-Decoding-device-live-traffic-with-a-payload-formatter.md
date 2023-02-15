@@ -5,12 +5,13 @@ This section describes how to decode device live traffic, with an example.
 Before going further, it is assumed that:
  - an application has been created 
  - a device has been registered to the application, using ABP authentication method (refer to this page)
+ - the device is in range of a gateway connected to TTN (not necessarily one registered by the organization that owns the application)
 
 Here, application and device are supposed to be the ones previously created/registered (refer to this page for the application, and to this page for the device)
 
 ![TTN-RegisterDev-05](https://user-images.githubusercontent.com/2324876/219114087-7cf46229-fd38-485c-874f-b3506af55137.jpg)
 
-## Programming the device
+## Flashing the device with example code
 
 ⚠️ The following code is given for testing purpose and is tailored for an `TTGO-ESP32-LoRa-Oled-V1` board. It uses the `LMIC` LoRaWan library to send uplink packets to TTN.
 
@@ -406,3 +407,8 @@ The purpose of this document is not to explain this code in details, but rather 
 
 :warning: the `Fcnt` field (_frame counter_, called `Seq_no_up` in LMIC) is stored in EEPROM after each successful transmission. As EEPROM is not erased when reflashing device, `Fcnt` is always increasing. By default, TTN rejects packets that are out of sequence. In particular cases when reflashing the device causes EEPROM to be erased, a flag must be set under TTN device settings. This flag is called `Resets frame counters` and can be found on device section under `Network Layer` -> `advanced MAC settings` sub-section.
 
+## Viewing live data
+
+Live data can be seen under `Live data` section of device page:
+
+![TTN-DevLiveData-01](https://user-images.githubusercontent.com/2324876/219120294-aa5d8e50-b6fa-4674-8bdd-dcf4eaf37545.jpg)
