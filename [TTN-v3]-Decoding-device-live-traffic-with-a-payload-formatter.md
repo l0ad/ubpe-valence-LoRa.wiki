@@ -412,3 +412,128 @@ The purpose of this document is not to explain this code in details, but rather 
 Live data can be seen under `Live data` section of device page:
 
 ![TTN-DevLiveData-01](https://user-images.githubusercontent.com/2324876/219120294-aa5d8e50-b6fa-4674-8bdd-dcf4eaf37545.jpg)
+
+If device is correctly registered with the application, its live data (among all other registered devices) can be seen on the `Live data` section of application page:
+
+![TTN-DevLiveData-02](https://user-images.githubusercontent.com/2324876/219121149-314108e4-fac9-4cab-aec9-5a44bd9cecde.jpg)
+
+Selecting a particular message makes related event popping up, as a JSON object:
+
+```json
+{
+  "name": "as.up.data.forward",
+  "time": "2023-02-15T18:32:24.748928506Z",
+  "identifiers": [
+    {
+      "device_ids": {
+        "device_id": "eui-0000000000000001",
+        "application_ids": {
+          "application_id": "iut-valence-ubpe-hao"
+        },
+        "dev_eui": "0000000000000001",
+        "dev_addr": "260B1D3D"
+      }
+    }
+  ],
+  "data": {
+    "@type": "type.googleapis.com/ttn.lorawan.v3.ApplicationUp",
+    "end_device_ids": {
+      "device_id": "eui-0000000000000001",
+      "application_ids": {
+        "application_id": "iut-valence-ubpe-hao"
+      },
+      "dev_eui": "0000000000000001",
+      "dev_addr": "260B1D3D"
+    },
+    "correlation_ids": [
+      "as:up:01GSB5JSD790F9VDRYDRMEYVXW",
+      "gs:conn:01GSAQRDR94P67SK26DBQ5PREA",
+      "gs:up:host:01GSAQRDRCAF355XJT6ZK6M3Z3",
+      "gs:uplink:01GSB5JS6SAY0YTWKFZZ90J54J",
+      "ns:uplink:01GSB5JS6T9MKQCT7FS1KRW3NQ",
+      "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSB5JS6TNNY598XJAYWSPD4P",
+      "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSB5JSD6G97YJSJK31MQCFGV"
+    ],
+    "received_at": "2023-02-15T18:32:24.742702661Z",
+    "uplink_message": {
+      "f_port": 1,
+      "f_cnt": 53,
+      "frm_payload": "AgAUrinCFK4pQrgehUETuB6PQRgAAAABgxAAAADAh0QcmzNCIXukQJqZCUE=",
+      "rx_metadata": [
+        {
+          "gateway_ids": {
+            "gateway_id": "iut-valence-ttn-gw-02",
+            "eui": "B827EBFFFEBB2805"
+          },
+          "time": "2023-02-15T18:32:24.519792282Z",
+          "timestamp": 1944381180,
+          "rssi": -102,
+          "channel_rssi": -102,
+          "snr": 1.75,
+          "uplink_token": "CiMKIQoVaXV0LXZhbGVuY2UtdHRuLWd3LTAyEgi4J+v//rsoBRD8zZOfBxoMCLjKtJ8GEPHEqoACIOCQmbHLrwM=",
+          "channel_index": 2,
+          "received_at": "2023-02-15T18:32:24.537567857Z"
+        }
+      ],
+      "settings": {
+        "data_rate": {
+          "lora": {
+            "bandwidth": 125000,
+            "spreading_factor": 9,
+            "coding_rate": "4/5"
+          }
+        },
+        "frequency": "868500000",
+        "timestamp": 1944381180,
+        "time": "2023-02-15T18:32:24.519792282Z"
+      },
+      "received_at": "2023-02-15T18:32:24.538278087Z",
+      "consumed_airtime": "0.349184s",
+      "network_ids": {
+        "net_id": "000013",
+        "tenant_id": "ttn",
+        "cluster_id": "eu1",
+        "cluster_address": "eu1.cloud.thethings.network"
+      }
+    }
+  },
+  "correlation_ids": [
+    "as:up:01GSB5JSD790F9VDRYDRMEYVXW",
+    "gs:conn:01GSAQRDR94P67SK26DBQ5PREA",
+    "gs:up:host:01GSAQRDRCAF355XJT6ZK6M3Z3",
+    "gs:uplink:01GSB5JS6SAY0YTWKFZZ90J54J",
+    "ns:uplink:01GSB5JS6T9MKQCT7FS1KRW3NQ",
+    "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSB5JS6TNNY598XJAYWSPD4P",
+    "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSB5JSD6G97YJSJK31MQCFGV"
+  ],
+  "origin": "ip-10-100-6-44.eu-west-1.compute.internal",
+  "context": {
+    "tenant-id": "CgN0dG4="
+  },
+  "visibility": {
+    "rights": [
+      "RIGHT_APPLICATION_TRAFFIC_READ"
+    ]
+  },
+  "unique_id": "01GSB5JSDCKDVW9C4EYFXTZZHT"
+}
+```
+
+>💡 This event can also be retrieved directly from the MQTT broker
+
+This event contains all data associated with the message:
+
+- when it has been recorded by TTN
+- how it has been transmitted (frequency, spread factor, ...)
+- by which gateways it has been received/forwarded (with link quality and gateway info)
+- its content, particularly *frame counter* and *frame payload:
+
+```json
+"f_cnt": 53,
+"frm_payload": "AgAUrinCFK4pQrgehUETuB6PQRgAAAABgxAAAADAh0QcmzNCIXukQJqZCUE=",
+```
+
+
+
+
+- 
