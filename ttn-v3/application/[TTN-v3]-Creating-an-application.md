@@ -8,19 +8,19 @@ Refer to [this other page](https://github.com/l0ad/ubpe-valence-LoRa/wiki/%5BTTN
 
 ## Adding an application
 
-From console interface, navigate to `Applications`:
+From console interface, navigate to `Applications`, and select `Create Application` :
 
-![ttn-v3-console-applications-start](uploads/95bccb19fa67fde6802355a2988b6873/ttn-v3-console-applications-start.png)
+![TTN-CreateApp-01](https://user-images.githubusercontent.com/2324876/219041825-7890a212-37bc-4fa8-bef5-f29b31e87491.jpg)
 
-Then, select 'Add application', fill fields with relevant information:
+Then, fill fields with relevant information:
 
-![ttn-v3-application-create](uploads/25c31f6eecafc2b3190957176ddaa2ee/ttn-v3-application-create.png)
+![TTN-CreateApp-02](https://user-images.githubusercontent.com/2324876/219041832-c9a7bb4f-cbe6-4553-8389-f1980f6b7416.jpg)
 
 > The application is identified by `Application ID`, internal user-friendly name chosen by user/organization (and **unique** under this scope) that allows to distinguish this application among others.
 
 Finally, select `Create application` (bottom-left corner), done!
 
-![ttn-v3-application-ubpe2021-home](uploads/16f86d6949ccb79ab5e584ee4bc3d110/ttn-v3-application-ubpe2021-home.png)
+![TTN-CreateApp-03](https://user-images.githubusercontent.com/2324876/219041834-b23341ec-9e1a-4f02-98e6-6c8e6a72b399.jpg)
 
 > No device is registered yet, this page (further accessible from console main page, `Applications` section) will also allow to add devices, collaborators to manage integration with third-party apps, ... 
 
