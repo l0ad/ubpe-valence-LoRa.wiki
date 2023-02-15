@@ -6,13 +6,15 @@ It is assumed to have a valid TTN account, and to be able to log on TTN console 
 
 Refer to [this other page](./Creating-an-account-and-accessing-TTN-console) for details.
 
+
+
 ## Adding a gateway
 
 From TTN console home, navigate to `Gateways` (top banner):
 
-![ttn-v3-console-gateways-start](uploads/046f6a2096a2c5b14b6c614ff558a553/ttn-v3-console-gateways-start.png)
+![TTN-registerGW-01](https://user-images.githubusercontent.com/2324876/219037500-5bada64f-bbb7-42a1-a354-4067c0606648.jpg)
 
-Then, select `Add gateway` (top-right corner), and fill fields with relavant information:
+Then, select `Register gateway` (top-right corner), and fill fields with relavant information:
 
 ![ttn-v3-gateway-add](uploads/27ec5ce00158aeef23bbc062df94a65b/ttn-v3-gateway-add.png)
 
