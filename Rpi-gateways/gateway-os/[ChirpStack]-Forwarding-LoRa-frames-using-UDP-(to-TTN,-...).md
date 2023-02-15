@@ -9,7 +9,7 @@ In the following, some it is assumed to be known
 - how to establish an SSH connection to the gateway
 - how to access gateway terminal-based configuration tool
 
-Refer to [this other page](./Installing-and-performing-basic-configuration) for details.
+Refer to [this other page](https://github.com/l0ad/ubpe-valence-LoRa/wiki/%5BChirpStack%5D-Installing-on-RPI3+IMST-ic880a-and-performing-basic-configuration) for details.
 
 ## Adding `chirpstack-udp-bridge` to services monitored by `monit`
 
