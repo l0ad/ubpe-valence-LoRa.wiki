@@ -1,4 +1,4 @@
-> This section describes with an example how to decode device live traffic
+This section describes how to decode device live traffic, with an example.
 
 ## Prerequisites
 
