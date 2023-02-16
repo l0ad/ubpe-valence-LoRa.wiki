@@ -38,4 +38,75 @@ Then, establish connection and wait for incoming messages to be retrieved:
 
 ![TTN-MQTTIntegration-07](https://user-images.githubusercontent.com/2324876/219343642-cf820f3a-63d6-4379-9c54-8be385db85c9.jpg)
 
+💡 Incoming device data are published on a topic whose name is like *v3/username/devices/devide-id/up* (here `v3/iut-valence-ubpe-hao@ttn/devices/eui-0000000000000001/up`), and retrieved as a JSON object:
+
+```javascript
+{
+   "end_device_ids":{
+      "device_id":"eui-0000000000000001",
+      "application_ids":{
+         "application_id":"iut-valence-ubpe-hao"
+      },
+      "dev_eui":"0000000000000001",
+      "dev_addr":"260B1D3D"
+   },
+   "correlation_ids":[
+      "as:up:01GSCRFBNA0B950E6Q9NNR2013",
+      "gs:conn:01GSAQRDR94P67SK26DBQ5PREA",
+      "gs:up:host:01GSAQRDRCAF355XJT6ZK6M3Z3",
+      "gs:uplink:01GSCRFBEW7JJEMDY1GWRC9233",
+      "ns:uplink:01GSCRFBEWSRYW0GX07K6V249B",
+      "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSCRFBEWJ756GYMNFAMG3MX5",
+      "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSCRFBN9ERVQCPGVW9GVX4M1"
+   ],
+   "received_at":"2023-02-16T09:21:49.737776462Z",
+   "uplink_message":{
+      "f_port":1,
+      "f_cnt":73,
+      "frm_payload":"AgC4HoVBAAAoQg==",
+      "decoded_payload":{
+         "humidity":42,
+         "sys_time":2,
+         "temperature":16.6
+      },
+      "rx_metadata":[
+         {
+            "gateway_ids":{
+               "gateway_id":"iut-valence-ttn-gw-02",
+               "eui":"B827EBFFFEBB2805"
+            },
+            "time":"2023-02-16T09:21:49.525169362Z",
+            "timestamp":3769747748,
+            "rssi":-95,
+            "channel_rssi":-95,
+            "snr":7,
+            "uplink_token":"CiMKIQoVaXV0LXZhbGVuY2UtdHRuLWd3LTAyEgi4J+v//rsoBRCkkseFDhoMCK3rt58GEMKT1/0BIKDp5rPbwA8=",
+            "channel_index":2,
+            "received_at":"2023-02-16T09:21:49.532007362Z"
+         }
+      ],
+      "settings":{
+         "data_rate":{
+            "lora":{
+               "bandwidth":125000,
+               "spreading_factor":9,
+               "coding_rate":"4/5"
+            }
+         },
+         "frequency":"868500000",
+         "timestamp":3769747748,
+         "time":"2023-02-16T09:21:49.525169362Z"
+      },
+      "received_at":"2023-02-16T09:21:49.532956003Z",
+      "consumed_airtime":"0.205824s",
+      "network_ids":{
+         "net_id":"000013",
+         "tenant_id":"ttn",
+         "cluster_id":"eu1",
+         "cluster_address":"eu1.cloud.thethings.network"
+      }
+   }
+}
+```
+
 ⚠️ Only new MQTT messages can be retrieved, older are lost.
