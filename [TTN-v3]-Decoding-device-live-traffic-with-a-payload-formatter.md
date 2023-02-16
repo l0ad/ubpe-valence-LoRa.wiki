@@ -504,3 +504,17 @@ The formatter code can be locally tested by providing a payload in the `Byte pay
 Any further incoming message will be automatically decoded, as shown on application live data below:
 
 ![TTN-DevPayloadFormatter-03](https://user-images.githubusercontent.com/2324876/219302781-e022b901-57aa-48b9-9cd4-a4bca0b88906.jpg)
+
+This also appears in event JSON object, with an extra `decoded_payload` field under `uplink_message` (fields are alphabetically sorted, but it doesn't matter):
+
+```javascript
+"uplink_message": {
+      "f_port": 1,
+      "f_cnt": 71,
+      "frm_payload": "AgC4HoVBAAAoQg==",
+      "decoded_payload": {
+        "humidity": 42,
+        "sys_time": 2,
+        "temperature": 16.6
+      },
+```
