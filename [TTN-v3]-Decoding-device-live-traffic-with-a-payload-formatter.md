@@ -492,9 +492,10 @@ function Decoder(bytes, port) {
  return {
          "sys_time": decodeShort(bytes,0),
          "temperature": parseFloat(decodeFloat(bytes, 2).toFixed(1)),
-         “humidity": parseFloat(decodeFloat(bytes, 6).toFixed(1)),       
+         "humidity": parseFloat(decodeFloat(bytes, 6).toFixed(1)),       
         };
 }
 ```
 
 The formatter code above deserializes payload buffer to retrieve individual values and embeds them in a JSON object (mandatory)
+
