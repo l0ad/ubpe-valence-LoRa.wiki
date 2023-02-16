@@ -92,8 +92,8 @@ void os_getDevKey(u1_t *buf) {}
 // (fake) sensor variables
 // -----------------------
 
-float temperature;
-float humidity;
+float temperature = 16.64;
+float humidity = 42;
 
 
 void setup() {
@@ -270,22 +270,34 @@ The purpose of this document is not to explain this code in details, but rather 
 
 :warning: the `Fcnt` field (_frame counter_, called `Seq_no_up` in LMIC) is stored in EEPROM after each successful transmission. As EEPROM is not erased when reflashing device, `Fcnt` is always increasing. By default, TTN rejects packets that are out of sequence. In particular cases when reflashing the device causes EEPROM to be erased, a flag must be set under TTN device settings. This flag is called `Resets frame counters` and can be found on device section under `Network Layer` -> `advanced MAC settings` sub-section.
 
+
+Below is a serail output after device reset:
+
+```
+08:18:06.102 -> Init...
+08:18:06.204 -> frame counter (at reset) #67
+08:18:06.204 -> Temperature: 16.64 °C
+08:18:06.204 -> Humidity: 42.00 %
+08:18:06.204 -> 159499: Unknown event
+08:18:06.204 -> Sending uplink packet...68
+08:18:08.377 -> 299668: EV_TXCOMPLETE (includes waiting for RX windows)
+```
 ## Viewing live data
 
 Live data can be seen under `Live data` section of device page:
 
-![TTN-DevLiveData-01](https://user-images.githubusercontent.com/2324876/219120294-aa5d8e50-b6fa-4674-8bdd-dcf4eaf37545.jpg)
+![TTN-DevLiveData-01](https://user-images.githubusercontent.com/2324876/219295595-11880ecb-dd4e-4fa3-832a-4ff59ff9bb73.jpg)
 
 If device is correctly registered with the application, its live data (among all other registered devices) can be seen on the `Live data` section of application page:
 
-![TTN-DevLiveData-02](https://user-images.githubusercontent.com/2324876/219121149-314108e4-fac9-4cab-aec9-5a44bd9cecde.jpg)
+![TTN-DevLiveData-02](https://user-images.githubusercontent.com/2324876/219295609-33c44792-06fd-4f7e-9417-29742ac8af6f.jpg)
 
 Selecting a particular message makes related event popping up, as a JSON object:
 
 ```json
 {
   "name": "as.up.data.forward",
-  "time": "2023-02-15T18:32:24.748928506Z",
+  "time": "2023-02-16T07:18:06.713124824Z",
   "identifiers": [
     {
       "device_ids": {
@@ -309,33 +321,33 @@ Selecting a particular message makes related event popping up, as a JSON object:
       "dev_addr": "260B1D3D"
     },
     "correlation_ids": [
-      "as:up:01GSB5JSD790F9VDRYDRMEYVXW",
+      "as:up:01GSCHCTKP1XMGD1RDYXP1S9M1",
       "gs:conn:01GSAQRDR94P67SK26DBQ5PREA",
       "gs:up:host:01GSAQRDRCAF355XJT6ZK6M3Z3",
-      "gs:uplink:01GSB5JS6SAY0YTWKFZZ90J54J",
-      "ns:uplink:01GSB5JS6T9MKQCT7FS1KRW3NQ",
-      "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSB5JS6TNNY598XJAYWSPD4P",
-      "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSB5JSD6G97YJSJK31MQCFGV"
+      "gs:uplink:01GSCHCTBSEAHBDQBVW102R4F4",
+      "ns:uplink:01GSCHCTCMT744EN1X1HYPCC7G",
+      "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSCHCTCMBSKMP5TQ45VP2168",
+      "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSCHCTKNAEH4X9NWJM1A8W1H"
     ],
-    "received_at": "2023-02-15T18:32:24.742702661Z",
+    "received_at": "2023-02-16T07:18:06.709910068Z",
     "uplink_message": {
       "f_port": 1,
-      "f_cnt": 53,
-      "frm_payload": "AgAUrinCFK4pQrgehUETuB6PQRgAAAABgxAAAADAh0QcmzNCIXukQJqZCUE=",
+      "f_cnt": 67,
+      "frm_payload": "AgC4HoVBAAAoQg==",
       "rx_metadata": [
         {
           "gateway_ids": {
             "gateway_id": "iut-valence-ttn-gw-02",
             "eui": "B827EBFFFEBB2805"
           },
-          "time": "2023-02-15T18:32:24.519792282Z",
-          "timestamp": 1944381180,
-          "rssi": -102,
-          "channel_rssi": -102,
-          "snr": 1.75,
-          "uplink_token": "CiMKIQoVaXV0LXZhbGVuY2UtdHRuLWd3LTAyEgi4J+v//rsoBRD8zZOfBxoMCLjKtJ8GEPHEqoACIOCQmbHLrwM=",
-          "channel_index": 2,
-          "received_at": "2023-02-15T18:32:24.537567857Z"
+          "time": "2023-02-16T07:18:06.347375135Z",
+          "timestamp": 641548828,
+          "rssi": -103,
+          "channel_rssi": -103,
+          "snr": 2,
+          "uplink_token": "CiMKIQoVaXV0LXZhbGVuY2UtdHRuLWd3LTAyEgi4J+v//rsoBRCchPWxAhoMCK6xt58GEKnL77UBIOD6qPrV6A0=",
+          "channel_index": 1,
+          "received_at": "2023-02-16T07:18:06.381412777Z"
         }
       ],
       "settings": {
@@ -346,12 +358,12 @@ Selecting a particular message makes related event popping up, as a JSON object:
             "coding_rate": "4/5"
           }
         },
-        "frequency": "868500000",
-        "timestamp": 1944381180,
-        "time": "2023-02-15T18:32:24.519792282Z"
+        "frequency": "868300000",
+        "timestamp": 641548828,
+        "time": "2023-02-16T07:18:06.347375135Z"
       },
-      "received_at": "2023-02-15T18:32:24.538278087Z",
-      "consumed_airtime": "0.349184s",
+      "received_at": "2023-02-16T07:18:06.484150648Z",
+      "consumed_airtime": "0.205824s",
       "network_ids": {
         "net_id": "000013",
         "tenant_id": "ttn",
@@ -361,15 +373,15 @@ Selecting a particular message makes related event popping up, as a JSON object:
     }
   },
   "correlation_ids": [
-    "as:up:01GSB5JSD790F9VDRYDRMEYVXW",
+    "as:up:01GSCHCTKP1XMGD1RDYXP1S9M1",
     "gs:conn:01GSAQRDR94P67SK26DBQ5PREA",
     "gs:up:host:01GSAQRDRCAF355XJT6ZK6M3Z3",
-    "gs:uplink:01GSB5JS6SAY0YTWKFZZ90J54J",
-    "ns:uplink:01GSB5JS6T9MKQCT7FS1KRW3NQ",
-    "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSB5JS6TNNY598XJAYWSPD4P",
-    "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSB5JSD6G97YJSJK31MQCFGV"
+    "gs:uplink:01GSCHCTBSEAHBDQBVW102R4F4",
+    "ns:uplink:01GSCHCTCMT744EN1X1HYPCC7G",
+    "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSCHCTCMBSKMP5TQ45VP2168",
+    "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSCHCTKNAEH4X9NWJM1A8W1H"
   ],
-  "origin": "ip-10-100-6-44.eu-west-1.compute.internal",
+  "origin": "ip-10-100-12-214.eu-west-1.compute.internal",
   "context": {
     "tenant-id": "CgN0dG4="
   },
@@ -378,7 +390,7 @@ Selecting a particular message makes related event popping up, as a JSON object:
       "RIGHT_APPLICATION_TRAFFIC_READ"
     ]
   },
-  "unique_id": "01GSB5JSDCKDVW9C4EYFXTZZHT"
+  "unique_id": "01GSCHCTKSNHJHWSR98CT0ZWJH"
 }
 ```
 
@@ -392,11 +404,16 @@ This event contains all data associated with the message:
 - its content, particularly *frame counter* and *frame payload:
 
 ```json
-"f_cnt": 53,
-"frm_payload": "AgAUrinCFK4pQrgehUETuB6PQRgAAAABgxAAAADAh0QcmzNCIXukQJqZCUE=",
+"f_cnt": 67,
+      "frm_payload": "AgC4HoVBAAAoQg==",
 ```
 
+Payload contains the payload buffer filled in device code, encoded using [Base64](https://en.wikipedia.org/wiki/Base64).
 
+It can be easily decoded using this [online tool](https://cryptii.com/pipes/base64-to-hex) to `02 00 b8 1e 85 41 00 00 28 42`:
 
+With the help of this [other online tool](https://www.scadacore.com/tools/programming-calculators/online-hex-converter/), individual typed values can be retrieved:
 
-- 
+- the first 2 bytes (`02 00`) are uptime serialized form (*Little-Endian*) : `2s`
+- the following 4 bytes (`b8 1e 85 41`) are temperature serialized form (*Little-Endian*) : `16.64`
+- the last 4 bytes (`00 00 28 42`) are humidity serialized form (*Little-Endian*) : `42`
