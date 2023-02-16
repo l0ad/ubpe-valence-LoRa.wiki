@@ -23,5 +23,4 @@ Gateways that are used in this project are either:
 More details available on dedicated pages: 
 - [Setting up RPi/iMST shields gateways](https://github.com/l0ad/ubpe-valence-LoRa/wiki/Rpi-gateways-related-part)
 - [Configuring and using TTN to manage gateways, applications and devices](https://github.com/l0ad/ubpe-valence-LoRa/wiki/TTN-related-part)
-- [Using MQTT to retrieve TTN aplication data on the fly](https://github.com/l0ad/ubpe-valence-LoRa/wiki/TTN-related-part)
 - Visualizing data using TagoIO dashboards
