@@ -426,7 +426,7 @@ From the device home page, select `Payload Formatter` (top banner), and then set
 
 💡 When all devices within an application share the same payload format, it is possible to set the payload formatter globally at application level (`Payload Formatter` field default value)
 
-Then fill the `Formatter code` field below with the following code:
+Then fill the `Formatter code` field below with the following formatter code that deserializes payload buffer to retrieve individual values and embeds them in a JSON object (mandatory):
 
 ```javascript
 function decodeUplink(input) {
@@ -497,5 +497,10 @@ function Decoder(bytes, port) {
 }
 ```
 
-The formatter code above deserializes payload buffer to retrieve individual values and embeds them in a JSON object (mandatory)
+The formatter code can be locally tested by providing a payload in the `Byte payload` field (right) and by secting `Test decoder`:
 
+![TTN-DevPayloadFormatter-02](https://user-images.githubusercontent.com/2324876/219302089-ddec506f-fdb3-42a8-9366-137270b5262c.jpg)
+
+Any further incoming message will be automatically decoded, as shown on application live data below:
+
+![TTN-DevPayloadFormatter-03](https://user-images.githubusercontent.com/2324876/219302781-e022b901-57aa-48b9-9cd4-a4bca0b88906.jpg)
