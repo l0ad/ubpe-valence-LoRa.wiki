@@ -417,3 +417,84 @@ With the help of this [other online tool](https://www.scadacore.com/tools/progra
 - the first 2 bytes (`02 00`) are uptime serialized form (*Little-Endian*) : `2s`
 - the following 4 bytes (`b8 1e 85 41`) are temperature serialized form (*Little-Endian*) : `16.64`
 - the last 4 bytes (`00 00 28 42`) are humidity serialized form (*Little-Endian*) : `42`
+
+## Decoding incoming data with a device payload formatter
+
+From the device home page, select `Payload Formatter` (top banner), and then set `custom Javascript Formatter` as formatter type
+
+![TTN-DevPayloadFormatter-01](https://user-images.githubusercontent.com/2324876/219299847-f694d3b2-7767-41ad-bd73-75850b52114e.jpg)
+
+💡 When all devices within an application share the same payload format, it is possible to set the payload formatter globally at application level (`Payload Formatter` field default value)
+
+Then fill the `Formatter code` field below with the following code:
+
+```javascript
+function decodeUplink(input) {
+  return {
+    data: Decoder(input.bytes, input.fPort),
+    warnings: [],
+    errors: []
+  };
+}
+
+// Decode a Little-Endian serialized float value
+// see https://gist.github.com/kg/2192799
+function decodeFloat(bytes, offset) {
+ var totalBits = 32;
+
+ var binary = "";
+ for (var i = 0, l = 4; i < l; i++) {
+   var bits = bytes[offset+i].toString(2);
+   while (bits.length < 8) 
+     bits = "0" + bits;
+
+   binary = bits + binary;
+ }
+
+ var sign = (binary.charAt(0) == '1')?-1:1;
+ var exponent = parseInt(binary.substr(1, 8), 2) - 127;
+ var significandBase = binary.substr(1 + 8, 23);
+ var significandBin = '1'+significandBase;
+ var i = 0;
+ var val = 1;
+ var significand = 0;
+
+ if (exponent == -127) {
+     if (significandBase.indexOf('1') == -1)
+         return 0;
+     else {
+         exponent = -126;
+         significandBin = '0'+significandBase;
+     }
+ }
+
+ while (i < significandBin.length) {
+     significand += val * parseInt(significandBin.charAt(i));
+     val = val / 2;
+     i++;
+ }
+
+ return sign * significand * Math.pow(2, exponent);
+}
+
+// Decode a Little-Endian serialized short value
+function decodeShort(bytes, offset) {
+ return 256*bytes[offset+1] + bytes[offset];
+}
+
+// Decode an array of bytes into an JSON object.
+//  - fPort contains the LoRaWAN fPort number
+//  - bytes is an array of bytes, e.g. [225, 230, 255, 0]
+//  - variables contains the device variables e.g. {"calibration": "3.5"} (both the key / value are of type string)
+// function must return an object, e.g. {"temperature": 22.5}
+
+function Decoder(bytes, port) {
+ return {
+         "sys_time": decodeShort(bytes,0),
+         "temperature": parseFloat(decodeFloat(bytes, 2).toFixed(1)),
+         “humidity": parseFloat(decodeFloat(bytes, 6).toFixed(1)),       
+        };
+}
+```
+
+The formatter code above deserializes payload buffer to retrieve individual values and embeds them in a JSON object (mandatory)
