@@ -131,13 +131,13 @@ MQTT_PORT = 1883
 MQTT_CONNECTION_TIMEOUT = 60
 MQTT_CLIENT_NAME = "ttn-client-dump"
 
+#########################################################
+# TO BE UPDATED WRT APP AND API KEY
+#########################################################
 TTN_APP_NAME = "iut-valence-ubpe-hao@ttn"
-
-##########################
-# CREDENTIALS TO BE FILLED
-##########################
-TTN_USER = ""
-TTN_PWD = ""
+TTN_USER = "iut-valence-ubpe-hao@ttn"
+TTN_PWD = "NNSXS.THIS-IS-NOT-THE-PWD-YOU-ARE-LOOKING-FOR"
+#########################################################
 
 
 # Callback for when the client receives a CONNACK response from the server.
