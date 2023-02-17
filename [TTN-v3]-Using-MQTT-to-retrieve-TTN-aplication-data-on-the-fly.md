@@ -202,7 +202,7 @@ client.loop_forever()
 
 ```
 
-When executing the script, messages are output as following:
+Below shows how standard output looks like when executing the script:
 
 ```
 TTN application devices uplink dumper started!
