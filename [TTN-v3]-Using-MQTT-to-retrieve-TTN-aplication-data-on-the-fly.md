@@ -168,7 +168,9 @@ def on_message(client, userdata, msg):
         save_payload(formatted_payload, time_str, PATH)
         print("[saved]")
         app_decoded_payload = json_payload["uplink_message"]["decoded_payload"]
-        print(app_decoded_payload)
+        print("sys_time: " + str(app_decoded_payload["sys_time"]))
+        print("temperature: " + str(app_decoded_payload["temperature"]) + " °C")
+        print("humidity: " + str(app_decoded_payload["humidity"]) + " %")
         print("[decoded]")
     except Exception as exception:
         print("[malformed]")
@@ -199,5 +201,85 @@ client.connect(MQTT_SERVER, MQTT_PORT, 60)
 client.loop_forever()
 
 ```
+
+When executing the script, messages are output as following:
+
+```
+TTN application devices uplink dumper started!
+Saving in 17-02-23_14h16.dump
+Connected, waiting for messages...
+[received] at 17-02-23_14h16m43s
+{
+    "end_device_ids": {
+        "device_id": "eui-0000000000000001",
+        "application_ids": {
+            "application_id": "iut-valence-ubpe-hao"
+        },
+        "dev_eui": "0000000000000001",
+        "dev_addr": "260B1D3D"
+    },
+    "correlation_ids": [
+        "as:up:01GSFRA5X257A7XPCM47SSJ2V3",
+        "gs:conn:01GSAQRDR94P67SK26DBQ5PREA",
+        "gs:up:host:01GSAQRDRCAF355XJT6ZK6M3Z3",
+        "gs:uplink:01GSFRA5PHMSBH8BSEYGHN967Q",
+        "ns:uplink:01GSFRA5PJJ5RM1TMNTSBPA5H5",
+        "rpc:/ttn.lorawan.v3.GsNs/HandleUplink:01GSFRA5PJ97N01AJZ71M23MYR",
+        "rpc:/ttn.lorawan.v3.NsAs/HandleUplink:01GSFRA5X120A5YCFQ56Q4DGDN"
+    ],
+    "received_at": "2023-02-17T13:16:43.298133030Z",
+    "uplink_message": {
+        "f_port": 1,
+        "f_cnt": 97,
+        "frm_payload": "AgC4HoVBAAAoQg==",
+        "decoded_payload": {
+            "humidity": 42,
+            "sys_time": 2,
+            "temperature": 16.6
+        },
+        "rx_metadata": [
+            {
+                "gateway_ids": {
+                    "gateway_id": "iut-valence-ttn-gw-02",
+                    "eui": "B827EBFFFEBB2805"
+                },
+                "time": "2023-02-17T13:16:43.066329449Z",
+                "timestamp": 1184048548,
+                "rssi": -101,
+                "channel_rssi": -101,
+                "snr": 5,
+                "uplink_token": "CiMKIQoVaXV0LXZhbGVuY2UtdHRuLWd3LTAyEgi4J+v//rsoBRCky8y0BBoLCLv8vZ8GEN3y1CogoJGs9rqtJg==",
+                "channel_index": 1,
+                "received_at": "2023-02-17T13:16:43.073901749Z"
+            }
+        ],
+        "settings": {
+            "data_rate": {
+                "lora": {
+                    "bandwidth": 125000,
+                    "spreading_factor": 9,
+                    "coding_rate": "4/5"
+                }
+            },
+            "frequency": "868300000",
+            "timestamp": 1184048548,
+            "time": "2023-02-17T13:16:43.066329449Z"
+        },
+        "received_at": "2023-02-17T13:16:43.090406034Z",
+        "consumed_airtime": "0.205824s",
+        "network_ids": {
+            "net_id": "000013",
+            "tenant_id": "ttn",
+            "cluster_id": "eu1",
+            "cluster_address": "eu1.cloud.thethings.network"
+        }
+    }
+}
+[saved]
+sys_time: 2
+temperature: 16.6 °C
+humidity: 42 %
+[decoded]
+``` 
 
 
