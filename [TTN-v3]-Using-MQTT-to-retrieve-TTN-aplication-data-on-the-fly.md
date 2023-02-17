@@ -24,7 +24,7 @@ Selcting an API key allows to give it a more friendly name, and to tune access r
 
 ![TTN-MQTTIntegration-05](https://user-images.githubusercontent.com/2324876/219320429-2c733828-31b9-41b4-91c2-77b15eaf8408.jpg)
 
-## Accessing data using a general purpose MQTT client
+## Retrieving application devices data using a general purpose MQTT client
 
 The client used here is `MQTT Explorer`, an open source MQTT client that can be found [here](http://mqtt-explorer.com).
 
@@ -110,3 +110,94 @@ Then, establish connection and wait for incoming messages to be retrieved:
 ```
 
 ⚠️ Only new MQTT messages can be retrieved, older are lost.
+
+## Retrieving application devices data using a `Python` script
+
+💡 The following Python3 script acts as a MQTT client that connects to TTN MQTT server (with same credentials as previous) and subscribe to application devices uplink topic. Then, it saves timestamped raw JSON payloads in a file, and outputs application-level decoded payload (here, fake sensor values)
+ 
+⚠️ This script relies on `paho-mqtt` library (that can be easily installed using `pip`) 
+
+```python
+# Dump all device uplink messages in a file
+
+import paho.mqtt.client as mqtt
+
+from datetime import datetime
+import json
+import os
+
+MQTT_SERVER = "eu1.cloud.thethings.network"
+MQTT_PORT = 1883
+MQTT_CONNECTION_TIMEOUT = 60
+MQTT_CLIENT_NAME = "ttn-client-dump"
+
+TTN_APP_NAME = "iut-valence-ubpe-hao@ttn"
+
+##########################
+# CREDENTIALS TO BE FILLED
+##########################
+TTN_USER = ""
+TTN_PWD = ""
+
+
+# Callback for when the client receives a CONNACK response from the server.
+def on_connect(client, userdata, flags, rc):
+    if rc != 0:
+        print("Unable to connect (resultcode " + rc+ ")")
+        quit()
+
+    print("Connected, waiting for messages...")
+    client.subscribe('v3/' + TTN_APP_NAME + '/devices/+/up')
+
+def save_payload(payload, time, path):
+    with open(path, 'a') as dump_file:
+        dump_file.write("------------------\n")
+        dump_file.write(time + "\n")
+        dump_file.write("------------------\n")
+        dump_file.write(payload+"\n")
+    dump_file.close()
+
+# Callback for when a PUBLISH message is received from the server.
+def on_message(client, userdata, msg):
+    try:
+        time_str = datetime.now().strftime("%d-%m-%y_%Hh%Mm%Ss")
+        print("[received] at " + time_str)
+        json_payload = json.loads(msg.payload.decode('utf-8'))
+        formatted_payload = json.dumps(json_payload, indent=4)
+        print(formatted_payload)
+        save_payload(formatted_payload, time_str, PATH)
+        print("[saved]")
+        app_decoded_payload = json_payload["uplink_message"]["decoded_payload"]
+        print(app_decoded_payload)
+        print("[decoded]")
+    except Exception as exception:
+        print("[malformed]")
+        print("---")
+        print(exception)
+        print("---")
+        pass
+
+now = datetime.now()
+current_time = now.strftime("%d-%m-%y_%Hh%M")
+PATH = current_time + ".dump"
+print("TTN application devices uplink dumper started!")
+print("Saving in " + PATH)
+with open(PATH, 'w') as fp:
+    pass
+
+client = mqtt.Client(MQTT_CLIENT_NAME);
+client.username_pw_set(TTN_USER, TTN_PWD)
+client.on_connect = on_connect
+client.on_message = on_message
+
+client.connect(MQTT_SERVER, MQTT_PORT, 60)
+
+# Blocking call that processes network traffic, dispatches callbacks and
+# handles reconnecting.
+# Other loop*() functions are available that give a threaded interface and a
+# manual interface.
+client.loop_forever()
+
+```
+
+
