@@ -22,7 +22,6 @@ Here, application and device are supposed to be the ones previously created/regi
 
 // MCCI LoRaWAN LMIC by IBM, ... (v4.1.1)
 #include "lmic.h"
-
 #include <hal/hal.h>
 
 // EEPROM constants
@@ -38,52 +37,33 @@ Here, application and device are supposed to be the ones previously created/regi
 // ---------------------------
 
 const lmic_pinmap lmic_pins = {
-    .nss = 18,
-    .rxtx = LMIC_UNUSED_PIN,
-    .rst = 14,
-    .dio = {26, 33, 32} 
+  .nss = 18,
+  .rxtx = LMIC_UNUSED_PIN,
+  .rst = 14,
+  .dio = { 26, 33, 32 }
 };
 
 // LoRaWAN constants
 // -----------------
 
-// Delay between 2 transmissions (in seconds)
-#define LORAWAN_TX_DELAY 120
+#define LORAWAN_TX_DELAY 120       // Delay between 2 transmissions (in seconds)
+#define LORAWAN_TX_ADR false       // Automatic Data Rate
+#define LORAWAN_TX_SF SF9          // Spread Factor
+#define LORAWAN_TX_POWER 14        // Tx Power (up to 14)
+#define LORAWAN_RX_BUFFER_SIZE 30  // Rx buffer size
+#define LORAWAN_TX_BUFFER_SIZE 10  // Tx buffer size
 
-// Automatic Data Rate 
-#define LORAWAN_TX_ADR false
-
-// Spread Factor
-#define LORAWAN_TX_SF SF9
-
-// Tx Power (up to 14)
-#define LORAWAN_TX_POWER 14  
-
-// NSWKEY, MSB
-static u1_t NWKSKEY[16] = {0x8F, 0xD9, 0x61, 0xA3, 0x9A, 0x8C, 0x71, 0x0D, 0x94, 0x4D, 0x29, 0xFE, 0xDB, 0x84, 0x91, 0x38};
-
-// APPSKEY, MSB
-static u1_t APPSKEY[16] = {0x3C, 0x1F, 0xF5, 0xEC, 0x4A, 0xF3, 0x49, 0x58, 0xD7, 0x92, 0x0E, 0x17, 0x33, 0xFB, 0x05, 0x03};
-
-// DEVADDR, hex
-static u4_t DEVADDR = 0x260B1D3D; 
+static unsigned int DEV_ADDR = 0x260B1D3D;                                                                                               // device address
+static unsigned char NWK_SKEY[16] = { 0x8F, 0xD9, 0x61, 0xA3, 0x9A, 0x8C, 0x71, 0x0D, 0x94, 0x4D, 0x29, 0xFE, 0xDB, 0x84, 0x91, 0x38 };  // NWKSKEY, MSB
+static unsigned char APP_SKEY[16] = { 0x3C, 0x1F, 0xF5, 0xEC, 0x4A, 0xF3, 0x49, 0x58, 0xD7, 0x92, 0x0E, 0x17, 0x33, 0xFB, 0x05, 0x03 };  // APPSKEY, MSB
 
 // LoRaWan variables
 // -----------------
 
-// Rx buffer size
-#define LORAWAN_RX_BUFFER_SIZE 30
+unsigned char LoRaWanResponse[LORAWAN_RX_BUFFER_SIZE];  // Rx buffer
+unsigned char payload[LORAWAN_TX_BUFFER_SIZE];          // Tx buffer
 
-// Rx buffer
-uint8_t LoRaWanResponse[LORAWAN_RX_BUFFER_SIZE];
-
-// Tx buffer size
-#define LORAWAN_TX_BUFFER_SIZE 10
-
-// Tx buffer
-uint8_t payload[LORAWAN_TX_BUFFER_SIZE];
-
-// (LMIC header required)
+// LMIC related
 static osjob_t sendjob;
 void os_getDevEui(u1_t *buf) {}
 void os_getArtEui(u1_t *buf) {}
@@ -98,169 +78,160 @@ float humidity = 42;
 
 void setup() {
 
-    EEPROM.begin(EEPROM_SIZE);
-    setupSerial();
-    Serial.println("Init...");
-    setupLMIC();
-    Serial.println("frame counter (at reset) #"+String(LMIC.seqnoUp));
+  EEPROM.begin(EEPROM_SIZE);
+  setupSerial();
+  Serial.println("Init...");
+  setupLMIC();
+  Serial.println("frame counter (at reset) #" + String(LMIC.seqnoUp));
 
-    // Start job, will fire up also the join
-    doSend(&sendjob);
+  doSend(&sendjob);  // Start job, will fire up also the join
 }
 
 void setupSerial() {
 
-    Serial.begin(115200);
-    // Give time to the serial monitor to pick up
-    delay(2500);
+  Serial.begin(115200);
+  delay(2500);  // Give time to the serial monitor to pick up
 }
 
 void setupLMIC() {
 
-    os_init();
+  os_init();
 
-    // Reset the MAC state. Session and pending data transfers will be discarded.
-    LMIC_reset();
-    LMIC_setClockError(MAX_CLOCK_ERROR * 1 / 100);
+  LMIC_reset(); // Reset MAC state
+  LMIC_setClockError(MAX_CLOCK_ERROR * 1 / 100);
 
-    // Set up the channels to the defaults of most gateways
-    LMIC_setupChannel(0, 868100000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(1, 868300000, DR_RANGE_MAP(DR_SF12, DR_SF7B), BAND_CENTI); // g-band
-    LMIC_setupChannel(2, 868500000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(3, 867100000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(4, 867300000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(5, 867500000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(6, 867700000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(7, 867900000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);  // g-band
-    LMIC_setupChannel(8, 868800000, DR_RANGE_MAP(DR_FSK, DR_FSK), BAND_MILLI);   // g2-band
+  // Set up the channels to the defaults of most gateways
+  LMIC_setupChannel(0, 868100000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(1, 868300000, DR_RANGE_MAP(DR_SF12, DR_SF7B), BAND_CENTI);  // g-band
+  LMIC_setupChannel(2, 868500000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(3, 867100000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(4, 867300000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(5, 867500000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(6, 867700000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(7, 867900000, DR_RANGE_MAP(DR_SF12, DR_SF7), BAND_CENTI);   // g-band
+  LMIC_setupChannel(8, 868800000, DR_RANGE_MAP(DR_FSK, DR_FSK), BAND_MILLI);    // g2-band
 
-    LMIC_setSession (0x1, DEVADDR, NWKSKEY, APPSKEY);
-    
-    // Disable link check validation
-    LMIC_setLinkCheckMode(0);
+  LMIC_setSession(0x1, DEV_ADDR, NWK_SKEY, APP_SKEY);
 
-    //Disable ADR (avoid downlink messages to adjust DR)
-    LMIC_setAdrMode(LORAWAN_TX_ADR);
-    
-    // TTN uses SF9 for its RX2 window.
-    LMIC.dn2Dr = DR_SF9;
+  LMIC_setLinkCheckMode(0);   // Disable link check validation
 
-    // Set data rate and transmit power for uplink (note: txpow seems to be ignored by the library)
-    LMIC_setDrTxpow(LORAWAN_TX_SF, LORAWAN_TX_POWER);
+  LMIC_setAdrMode(LORAWAN_TX_ADR); //Disable ADR (avoid downlink messages to adjust DR)
 
-    // Restore frame counter from EEPROM (add 1 to avoid issues if last frame did not ship)
-    LMIC.seqnoUp = EEPROM.read(EEPROM_SEQNOUP_ADDR) + 1;    
+  LMIC.dn2Dr = DR_SF9;   // Set SF9 for RX2 window (TTN recommended)
+
+  
+  LMIC_setDrTxpow(LORAWAN_TX_SF, LORAWAN_TX_POWER); // Set uplink data rate and Tx power
+
+  LMIC.seqnoUp = EEPROM.read(EEPROM_SEQNOUP_ADDR) + 1; // Restore frame counter from EEPROM (add 1 to avoid issues if last frame did not ship)
 }
 
-void doSend(osjob_t *j) {    
-    
-    payloadUpdate();
-    serialPrint();
-  
-    os_setTimedCallback(&sendjob, os_getTime() + sec2osticks(LORAWAN_TX_DELAY), doSend);
+void doSend(osjob_t *j) {
 
-    // Check if there is not a current TX/RX job running
-    if (LMIC.opmode & OP_TXRXPEND)
-        Serial.println(F("OP_TXRXPEND, not sending")); 
-    else {
-        // Prepare upstream data transmission at the next possible time.
-        LMIC_setTxData2(1, payload, sizeof(payload), 0);
-        
-        EEPROM.write(EEPROM_SEQNOUP_ADDR, LMIC.seqnoUp);
-        EEPROM.commit();        
-                
-        Serial.println("Sending uplink packet..." + String(LMIC.seqnoUp));         
-    }
-    // Next TX is scheduled after TX_COMPLETE event.
+  payloadUpdate();
+  serialPrint();
+
+  os_setTimedCallback(&sendjob, os_getTime() + sec2osticks(LORAWAN_TX_DELAY), doSend);
+
+  // Check if there is not a current TX/RX job running
+  if (LMIC.opmode & OP_TXRXPEND)
+    Serial.println(F("OP_TXRXPEND, not sending"));
+  else {
+
+    LMIC_setTxData2(1, payload, sizeof(payload), 0); // Prepare upstream data transmission
+
+    EEPROM.write(EEPROM_SEQNOUP_ADDR, LMIC.seqnoUp);
+    EEPROM.commit();
+
+    Serial.println("Sending uplink packet..." + String(LMIC.seqnoUp));
+  }
 }
 
 void sensorUpdate() {
 
-    // Make temperature vary in [-0.25, 0.25] range
-    temperature = temperature + (random(0, 5) / 10.0) - 0.25;
+  // Make temperature vary in [-0.25, 0.25] range
+  temperature = temperature + (random(0, 5) / 10.0) - 0.25;
 
-    // Make humidity vary in [-1, 1] range
-    humidity = humidity + (random(0, 2) - 1);
+  // Make humidity vary in [-1, 1] range
+  humidity = humidity + (random(0, 2) - 1);
 }
 
 void serialPrint() {
 
-    Serial.print("Temperature: ");
-    Serial.print(temperature);
-    Serial.println(" °C");
-    
-    Serial.print("Humidity: ");
-    Serial.print(humidity);
-    Serial.println(" %");
+  Serial.print("Temperature: ");
+  Serial.print(temperature);
+  Serial.println(" °C");
+
+  Serial.print("Humidity: ");
+  Serial.print(humidity);
+  Serial.println(" %");
 }
 
 void payloadUpdate() {
 
-    // time: unsigned short
-    // temperature: float
-    // humidity: float
-    int uptime = (millis()/1000);
-    payload[0] = ((uint8_t*)&uptime)[0];
-    payload[1] = ((uint8_t*)&uptime)[1];
+  sensorUpdate();
+  // time: unsigned short
+  // temperature: float
+  // humidity: float
+  unsigned short uptime = (millis() / 1000);
+  payload[0] = ((uint8_t *)&uptime)[0];
+  payload[1] = ((uint8_t *)&uptime)[1];
 
-    payload[2] = ((uint8_t*)&temperature)[0];
-    payload[3] = ((uint8_t*)&temperature)[1];
-    payload[4] = ((uint8_t*)&temperature)[2];
-    payload[5] = ((uint8_t*)&temperature)[3];
-    
-    payload[6] = ((uint8_t*)&humidity)[0];
-    payload[7] = ((uint8_t*)&humidity)[1];
-    payload[8] = ((uint8_t*)&humidity)[2];
-    payload[9] = ((uint8_t*)&humidity)[3];
+  payload[2] = ((uint8_t *)&temperature)[0];
+  payload[3] = ((uint8_t *)&temperature)[1];
+  payload[4] = ((uint8_t *)&temperature)[2];
+  payload[5] = ((uint8_t *)&temperature)[3];
+
+  payload[6] = ((uint8_t *)&humidity)[0];
+  payload[7] = ((uint8_t *)&humidity)[1];
+  payload[8] = ((uint8_t *)&humidity)[2];
+  payload[9] = ((uint8_t *)&humidity)[3];
 }
 
 void onEvent(ev_t ev) {
 
-    Serial.print(os_getTime());
-    Serial.print(": ");
-    
-    switch (ev)
-    {
-    case EV_TXCOMPLETE:
-        Serial.println(F("EV_TXCOMPLETE (includes waiting for RX windows)"));
+  Serial.print(os_getTime());
+  Serial.print(": ");
 
-        if (LMIC.txrxFlags & TXRX_ACK)
-            Serial.println(F("Received ack"));
-      
-        if (LMIC.dataLen) {
-            // data received in rx slot after tx
-            Serial.print(F("Data Received: "));
-            Serial.write(LMIC.frame + LMIC.dataBeg, LMIC.dataLen);
-            Serial.println();
-            Serial.println(LMIC.rssi);
-        }
-        break;
+  switch (ev) {
+    case EV_TXCOMPLETE:
+      Serial.println(F("EV_TXCOMPLETE (includes waiting for RX windows)"));
+
+      if (LMIC.txrxFlags & TXRX_ACK)
+        Serial.println(F("Received ack"));
+
+      if (LMIC.dataLen) {
+        // data received in rx slot after tx
+        Serial.print(F("Data Received: "));
+        Serial.write(LMIC.frame + LMIC.dataBeg, LMIC.dataLen);
+        Serial.println();
+        Serial.println(LMIC.rssi);
+      }
+      break;
     case EV_JOINING:
-        Serial.println(F("EV_JOINING: -> Joining..."));
-        break;
+      Serial.println(F("EV_JOINING: -> Joining..."));
+      break;
     case EV_JOINED:
-        Serial.println(F("EV_JOINED"));
-        // Disable link check validation (automatically enabled during join, but not supported by TTN at this time).
-        LMIC_setLinkCheckMode(0);
-        break;
+      Serial.println(F("EV_JOINED"));
+      LMIC_setLinkCheckMode(0); // Disable link check validation
+      break;
     case EV_RXCOMPLETE:
-        // data received in ping slot
-        Serial.println(F("EV_RXCOMPLETE"));
-        break;
+      // data received in ping slot
+      Serial.println(F("EV_RXCOMPLETE"));
+      break;
     case EV_LINK_DEAD:
-        Serial.println(F("EV_LINK_DEAD"));
-        break;
+      Serial.println(F("EV_LINK_DEAD"));
+      break;
     case EV_LINK_ALIVE:
-        Serial.println(F("EV_LINK_ALIVE"));
-        break;
+      Serial.println(F("EV_LINK_ALIVE"));
+      break;
     default:
-        Serial.println(F("Unknown event"));
-        break;
-    }
+      Serial.println(F("Unknown event"));
+      break;
+  }
 }
 
 void loop() {
-    os_runloop_once();
+  os_runloop_once();
 }
 ```
 
