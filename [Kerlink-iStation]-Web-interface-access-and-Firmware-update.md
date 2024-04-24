@@ -41,6 +41,25 @@ The _Administration_ page allows to:
 <img width="1409" alt="image" src="https://github.com/l0ad/ubpe-valence-LoRa/assets/2324876/fee82ecf-b125-490f-888b-6ce508f9a07b">
 
 
+# Upgrading firmware to the latest version
+
+As described [here](https://wikikerlink.fr/wirnet-productline/doku.php?id=wiki:quickstart:quickstart_istation#firmware_update_and_configuration), upgrade can be done through web interface, by loading either:
+- a _kerOs ipk_ file, for a minor version upgrade
+- a _live burner ipk_ file, for a major upgrade
+
+Here, as current version is `4.3.3` and target version is `5.11.0`, the custom livre burner image has been used. 
+
+<img width="1409" alt="image" src="https://github.com/l0ad/ubpe-valence-LoRa/assets/2324876/4e695511-411f-4930-adca-5b42b7c8985b">
+
+<img width="1409" alt="image" src="https://github.com/l0ad/ubpe-valence-LoRa/assets/2324876/b09d827a-a73c-4861-8d20-3e95857e365f">
+
+<img width="1409" alt="image" src="https://github.com/l0ad/ubpe-valence-LoRa/assets/2324876/05ae8106-95ff-4758-aa3f-65fd64d28689">
+
+Once upgraded and rebooted, the web interface shows that gateway has been successfully upgraded:
+
+<img width="1409" alt="image" src="https://github.com/l0ad/ubpe-valence-LoRa/assets/2324876/be9befcd-cd70-4f18-9d71-664beb03aeee">
+
+_N.B. Even if the provided custom live burner image has been used, gateway configuration has been lost during upgrade._
 
 
 
