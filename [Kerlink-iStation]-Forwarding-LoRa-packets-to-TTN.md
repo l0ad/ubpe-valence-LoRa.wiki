@@ -1,0 +1,1 @@
+This document describes how to forward LoRa packet to TTN, by configuring the _Packet Forwarder_.
